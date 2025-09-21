@@ -34,4 +34,12 @@ const isAdmin = (req, res, next) => {
     }
 }
 
-module.exports = { auth, isAdmin };
+const isCustomer = (req, res, next) => {
+    if(req.user && req.user.role === "customer"){
+        return next();
+    }
+    else {
+        return res.status(403).json({message: "Customer access Required"});
+    }
+}
+module.exports = { auth, isAdmin, isCustomer };
