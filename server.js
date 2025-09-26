@@ -14,6 +14,7 @@ mongoose.connect(process.env.MONGO_URI)
 
 // General Routes
 app.use('/api/products', require('./routes/ProductRoutes'));
+app.use('/api/category', require('./routes/CategoryRoutes'));
 app.use('/api/auth', require('./routes/AuthRoutes'));
 app.use('/api/quotation', require('./routes/QuotationRoutes'));
 
