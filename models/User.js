@@ -5,7 +5,14 @@ const userSchema = new mongoose.Schema({
     name: { type: String, required: true},
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true,},
-    role: { type: String, enum: ["customer", "admin"], default:"customer"}
+    role: { type: String, enum: ["customer", "admin"], default:"customer"},
+    addresses: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Address'
+    }],
+    defaultShipping: { type: mongoose.Schema.Types.ObjectId, ref: 'Address' },
+    defaultBilling: { type: mongoose.Schema.Types.ObjectId, ref: 'Address' }
+
 }, {timestamps: true})  ;
 
 

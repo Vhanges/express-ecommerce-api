@@ -6,7 +6,16 @@ const addressSchema = new mongoose.Schema({
   street: { type: String, required: true },
   city: { type: String, required: true },
   postalCode: { type: String, required: true },
-  country: { type: String, required: true }
+  country: { type: String, required: true },
+  contactNumber: { 
+    type: String, 
+    validate: {
+      validator: function(v) {
+        return /^\+[1-9]\d{1,14}$/.test(v); // E.164 regex
+      },
+      message: props => `${props.value} is not a valid E.164 phone number!`
+    }
+  }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Address', addressSchema);
