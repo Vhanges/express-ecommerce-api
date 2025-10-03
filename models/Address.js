@@ -16,6 +16,10 @@ const addressSchema = new mongoose.Schema({
       },
       message: props => `${props.value} is not a valid E.164 phone number!`
     }
+  },
+  expireAt: {
+    type: Date,
+    expires: 0 
   }
 }, { timestamps: true });
 
