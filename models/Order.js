@@ -14,13 +14,15 @@ const orderSchema = new mongoose.Schema({
   subtotal: { type: Number, required: true},
   discount: { type: Number },
   tax: { type: Number },
-  shipping: { type: mongoose.Schema.Types.ObjectId, ref: 'Shipment', required: true },
-  totalPrice: { type: Number, required: true },
+  shipping: { type: String },
+  total: { type: Number, required: true },
   shippingAddress: { type: mongoose.Schema.Types.ObjectId, ref: 'Address', required: true },
-  payment: { type: mongoose.Schema.Types.ObjectId, ref: 'Payment' },
+  payment: { type: String },
   billingAddress: { type: mongoose.Schema.Types.ObjectId, ref: 'Address', required: true },
   status: { type: String, enum: ['pending', 'paid', 'shipped', 'delivered', 'cancelled'], default: 'pending' }
 }, { timestamps: true });
 
+// payment: { type: mongoose.Schema.Types.ObjectId, ref: 'Payment' },
+// shipping: { type: mongoose.Schema.Types.ObjectId, ref: 'Shipment', required: true },
 
 module.exports = mongoose.model('Order', orderSchema);

@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const CartController = require('../../controller/customer/CartController');
-const { auth, isCustomer } = require('../../middleware/AuthMiddleware');
+const CartController = require('../controller/CartController');
+const { auth, isCustomer } = require('../middleware/AuthMiddleware');
 
 // Get all cart items
 router.get('/', auth, isCustomer, CartController.getAllItems);

@@ -22,7 +22,7 @@ async function calculateQuotation(items, { shippingMethod, couponCode }) {
         product: product._id,
         name: product.name,
         quantity: item.quantity,
-        unitPrice: product.price,
+        price: product.price,
         subtotal: product.price * item.quantity
       };
     }));
@@ -52,14 +52,17 @@ async function calculateQuotation(items, { shippingMethod, couponCode }) {
     let tax = (subtotal - discount) * 0.12;
 
     // Shipping (placeholder — replace with courier API call or service)
-    let shipping = 0;
+    let shipping = "No shipping data yet";
+    let shippingFee = 0;
     if (shippingMethod) {
       // TODO: integrate with shipping service
-      shipping = 100; // flat rate example
+      shippingFee = 100; // flat rate example
     }
 
     // Final total
-    let total = subtotal - discount + shipping + tax;
+    let total = subtotal - discount + shippingFee + tax;
+
+    
 
     return {
       items: detailedItems,
